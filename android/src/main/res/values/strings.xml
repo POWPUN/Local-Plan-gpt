@@ -1,0 +1,92 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="app_name" translatable="false">Local Plan gpt</string>
+  <string name="verifying">Checking your account…</string>
+  <string name="navigate">Navigation and settings</string>
+  <string name="check_session">Checking session…</string>
+  <string name="account_models">Account and models</string>
+  <string name="sign_in">Sign in with ChatGPT</string>
+  <string name="waiting">Waiting for browser confirmation…</string>
+  <string name="sign_out">Sign out</string>
+  <string name="signing_out">Signing out…</string>
+  <string name="signed_out">Signed out</string>
+  <string name="load_models">Load models</string>
+  <string name="loading_models">Loading models…</string>
+  <string name="copy_url">Copy Base URL</string>
+  <string name="start_api">Start Local API</string>
+  <string name="starting">Starting Local API…</string>
+  <string name="api_ready">Local API is ready</string>
+  <string name="api_failed">Could not start the background service</string>
+  <string name="copy_key">Copy Local API key</string>
+  <string name="key_copied">Local API key copied</string>
+  <string name="models">Available models</string>
+  <string name="reset_key">Reset Local API key</string>
+  <string name="confirm_reset">Create a new key? After resetting, copy the new key to your connected apps.</string>
+  <string name="cancel">Cancel</string>
+  <string name="reset">Reset</string>
+  <string name="resetting">Resetting key…</string>
+  <string name="reset_done">New key created. Tap Copy Local API key.</string>
+  <string name="ask">Ask a question</string>
+  <string name="enter">Enter your question</string>
+  <string name="sign_in_hint">Sign in to choose a model and ask a question</string>
+  <string name="url_copied">Base URL copied</string>
+  <string name="select_model">Select model</string>
+  <string name="no_models">No models available for this account</string>
+  <string name="ready">Ready for your question</string>
+  <string name="empty">Enter a question first</string>
+  <string name="receiving">Receiving response…</string>
+  <string name="done">Response complete</string>
+  <string name="stop_api">Stop Local API</string>
+  <string name="failed">Operation failed (</string>
+  <string name="stopped">Local API stopped</string>
+  <string name="appearance">Appearance</string>
+  <string name="language">Language</string>
+  <string name="choose_model">Choose a model</string>
+  <string name="wait">Wait for the current operation to finish</string>
+  <string name="notice">Local API is running</string>
+  <string name="manage">Tap to manage</string>
+  <string name="browser_title">Return to app</string>
+  <string name="browser_done">Browser sign-in complete</string>
+  <string name="browser_return">Return to Local Plan gpt</string>
+  <string name="browser_hint">If the link does not open the app, open it from your home screen to continue.</string>
+  <string-array name="modes">
+    <item>Device default</item>
+    <item>Light</item>
+    <item>Dark</item>
+  </string-array>
+  <string-array name="diagnostics">
+    <item>Sign-in timed out</item>
+    <item>Sign-in was cancelled or denied</item>
+    <item>Incomplete OAuth callback</item>
+    <item>Account does not match the saved session</item>
+    <item>Invalid ID token</item>
+    <item>Unsupported signature</item>
+    <item>Account signature verification failed</item>
+    <item>Account identity verification failed</item>
+    <item>Plan access has not been granted</item>
+    <item>Incomplete session credentials</item>
+    <item>Please sign in</item>
+    <item>Signed out on this device. Remote revocation could not be confirmed.</item>
+    <item>Service returned HTTP</item>
+    <item>Could not resolve</item>
+    <item>. Check your connection and try again.</item>
+    <item>Response is too large</item>
+    <item>Unexpected OAuth issuer</item>
+    <item>Unexpected OAuth endpoint</item>
+    <item>Answer is too long</item>
+    <item>Stream event is too large</item>
+    <item>Response failed</item>
+    <item>Connection ended before the response was complete</item>
+    <item>Could not save session</item>
+    <item>Could not remove session</item>
+  </string-array>
+  <string name="background">Background activity</string>
+  <string name="background_question">Allow Local Plan gpt to run in the background?</string>
+  <string name="background_detail">When you leave the app, a running Local API stays available. A silent notification lets you close the app.</string>
+  <string name="allow_bg">Allow</string>
+  <string name="foreground_only">Foreground only</string>
+  <string name="background_running">Running in the background</string>
+  <string name="close_app">Close app</string>
+  <string name="permission_needed">Enable notifications to use background mode.</string>
+  <string name="notification_settings">Notification settings</string>
+</resources>

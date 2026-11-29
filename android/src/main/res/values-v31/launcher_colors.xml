@@ -1,0 +1,4 @@
+<resources>
+    <color name="launcher_base">@android:color/system_accent1_100</color>
+    <color name="launcher_glaze">@android:color/system_accent1_100</color>
+</resources>

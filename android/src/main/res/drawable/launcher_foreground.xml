@@ -1,0 +1,4 @@
+<inset xmlns:android="http://schemas.android.com/apk/res/android" android:inset="13%">
+    <bitmap android:src="@drawable/launcher_art" android:gravity="fill" android:filter="true"
+        android:tint="@color/launcher_glaze" android:tintMode="multiply"/>
+</inset>

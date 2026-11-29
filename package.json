@@ -1,0 +1,1 @@
+{"name":"local-plan-notebook","private":true,"type":"module","version":"1.0.0","scripts":{"test":"node --test client.test.mjs server.test.mjs"},"dependencies":{"@siwc/local":"file:vendor/siwc-local-0.1.0.tgz"}}

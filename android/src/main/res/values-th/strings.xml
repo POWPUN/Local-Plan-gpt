@@ -1,0 +1,91 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+  <string name="verifying">ได้รับผลจากเบราว์เซอร์แล้ว กำลังตรวจสอบบัญชี…</string>
+  <string name="navigate">ไปยังส่วนต่าง ๆ</string>
+  <string name="check_session">ตรวจสอบเซสชัน…</string>
+  <string name="account_models">บัญชีและโมเดล</string>
+  <string name="sign_in">เข้าสู่ระบบด้วย ChatGPT</string>
+  <string name="waiting">รอยืนยันในเบราว์เซอร์…</string>
+  <string name="sign_out">ออกจากระบบ</string>
+  <string name="signing_out">กำลังออกจากระบบ…</string>
+  <string name="signed_out">ออกจากระบบแล้ว</string>
+  <string name="load_models">โหลดรายชื่อโมเดล</string>
+  <string name="loading_models">กำลังโหลดโมเดล…</string>
+  <string name="copy_url">คัดลอก Base URL</string>
+  <string name="start_api">เปิด Local API</string>
+  <string name="starting">กำลังเปิด Local API…</string>
+  <string name="api_ready">Local API พร้อมใช้</string>
+  <string name="api_failed">เปิดบริการเบื้องหลังไม่ได้</string>
+  <string name="copy_key">คัดลอก Local API Key</string>
+  <string name="key_copied">คัดลอก Local API Key แล้ว</string>
+  <string name="models">โมเดลที่พร้อมใช้งาน</string>
+  <string name="reset_key">รีเซ็ต Local API Key</string>
+  <string name="confirm_reset">สร้างคีย์ใหม่เลยไหม? หลังรีเซ็ต ให้คัดลอกคีย์ใหม่ไปใส่ในแอปที่เชื่อมต่อ</string>
+  <string name="cancel">ยกเลิก</string>
+  <string name="reset">รีเซ็ต</string>
+  <string name="resetting">กำลังรีเซ็ตคีย์…</string>
+  <string name="reset_done">สร้างคีย์ใหม่แล้ว แตะคัดลอก Local API Key</string>
+  <string name="ask">ส่งคำถาม</string>
+  <string name="enter">พิมพ์คำถาม</string>
+  <string name="sign_in_hint">เข้าสู่ระบบเพื่อเลือกโมเดลและส่งคำถาม</string>
+  <string name="url_copied">คัดลอก Base URL แล้ว</string>
+  <string name="select_model">เลือกโมเดล</string>
+  <string name="no_models">บัญชีนี้ยังไม่มีโมเดลให้เลือก</string>
+  <string name="ready">พร้อมส่งคำถาม</string>
+  <string name="empty">พิมพ์คำถามก่อนส่ง</string>
+  <string name="receiving">กำลังรับคำตอบ…</string>
+  <string name="done">รับคำตอบครบแล้ว</string>
+  <string name="stop_api">ปิด Local API</string>
+  <string name="failed">ทำรายการไม่สำเร็จ (</string>
+  <string name="stopped">ปิด Local API แล้ว</string>
+  <string name="appearance">โหมดสี</string>
+  <string name="language">ภาษา</string>
+  <string name="choose_model">เลือกโมเดล</string>
+  <string name="wait">รอให้แอปทำงานเสร็จก่อน</string>
+  <string name="notice">Local API เปิดอยู่</string>
+  <string name="manage">แตะเพื่อจัดการ</string>
+  <string name="browser_title">กลับเข้าแอป</string>
+  <string name="browser_done">เบราว์เซอร์ส่งผลแล้ว</string>
+  <string name="browser_return">กลับไปที่ Local Plan gpt</string>
+  <string name="browser_hint">ถ้าปุ่มไม่เปิดแอป ให้เปิดจากไอคอนบนมือถือเพื่อดำเนินการต่อ</string>
+  <string-array name="modes">
+    <item>ตามอุปกรณ์</item>
+    <item>สว่าง</item>
+    <item>มืด</item>
+  </string-array>
+  <string-array name="diagnostics">
+    <item>หมดเวลาเข้าสู่ระบบ</item>
+    <item>การเข้าสู่ระบบถูกยกเลิกหรือปฏิเสธ</item>
+    <item>OAuth callback ไม่สมบูรณ์</item>
+    <item>บัญชีไม่ตรงกับเซสชันเดิม</item>
+    <item>ID token ไม่สมบูรณ์</item>
+    <item>ลายเซ็นไม่รองรับ</item>
+    <item>ตรวจลายเซ็นบัญชีไม่ผ่าน</item>
+    <item>ตรวจข้อมูลยืนยันบัญชีไม่ผ่าน</item>
+    <item>บัญชียังไม่ได้อนุญาตให้ใช้แผน</item>
+    <item>ข้อมูลเซสชันไม่ครบ</item>
+    <item>กรุณาเข้าสู่ระบบ</item>
+    <item>ลบเซสชันบนมือถือแล้ว แต่ยืนยันการเพิกถอนกับบริการไม่ได้</item>
+    <item>บริการตอบ HTTP</item>
+    <item>มือถือค้นหาโดเมน</item>
+    <item>ไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองอีกครั้ง</item>
+    <item>ข้อมูลตอบกลับใหญ่เกินไป</item>
+    <item>OAuth issuer ไม่ตรง</item>
+    <item>OAuth endpoint ไม่ตรง</item>
+    <item>คำตอบยาวเกินไป</item>
+    <item>เหตุการณ์ใหญ่เกินไป</item>
+    <item>บริการตอบกลับไม่สำเร็จ</item>
+    <item>การเชื่อมต่อจบก่อนคำตอบสมบูรณ์</item>
+    <item>บันทึกเซสชันไม่ได้</item>
+    <item>ลบเซสชันไม่ได้</item>
+  </string-array>
+  <string name="background">การทำงานเบื้องหลัง</string>
+  <string name="background_question">ให้ Local Plan gpt ทำงานเบื้องหลังไหม?</string>
+  <string name="background_detail">เมื่อสลับไปแอปอื่น Local API ที่เปิดไว้จะยังใช้งานได้ คุณปิดแอปได้จากการแจ้งเตือนแบบเงียบ</string>
+  <string name="allow_bg">อนุญาต</string>
+  <string name="foreground_only">ใช้เฉพาะตอนเปิดแอป</string>
+  <string name="background_running">กำลังทำงานเบื้องหลัง</string>
+  <string name="close_app">ปิดแอป</string>
+  <string name="permission_needed">เปิดสิทธิ์แจ้งเตือนเพื่อใช้โหมดเบื้องหลัง</string>
+  <string name="notification_settings">ตั้งค่าการแจ้งเตือน</string>
+</resources>

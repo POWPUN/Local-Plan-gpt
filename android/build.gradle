@@ -1,0 +1,18 @@
+buildscript { configurations.classpath.resolutionStrategy.force 'org.jetbrains.kotlin:kotlin-reflect:2.3.21' }
+plugins { id 'com.android.application' version '9.5.3' }
+android {
+    namespace 'dev.localplan.notebook'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'dev.localplan.notebook'
+        testInstrumentationRunner 'dev.localplan.notebook.ApiSmoke'
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName '0.1'
+    }
+}
+
+
+
+dependencies { implementation 'com.google.android.material:material:1.13.0' }
