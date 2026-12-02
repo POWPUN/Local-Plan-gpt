@@ -1,9 +1,18 @@
 # Local Plan gpt
 
-โปรเจกต์สำหรับพัฒนาระบบเชื่อมต่อ ChatGPT บน Android โดยใช้ Sign in with ChatGPT (SIWC) DevKit ของ OpenAI เพื่อเข้าสู่ระบบด้วยบัญชี ChatGPT และเรียกใช้งานโมเดล AI ผ่านสิทธิ์ของแพ็กเกจที่บัญชีได้รับ แล้วนำมาสร้างเป็น local api keyโดยไม่จำเป็นต้องใช้ OpenAI API Key
+แอปสำหรับ Android และ Windows ที่ให้คุณลงชื่อเข้าใช้ด้วย ChatGPT เลือกโมเดลที่บัญชีอนุญาต และส่งข้อความผ่านสิทธิ์แผนของคุณ เปิด Local API เพื่อให้โปรแกรมบนเครื่องเดียวกันเชื่อมต่อด้วยคีย์ของแอปได้
 
-## คู่มือโปรเจกต์เดิม
+## Windows Update · Desktop 1.0
 
+[ดาวน์โหลด Windows Desktop 1.0 สำหรับ x64](https://github.com/POWPUN/Local-Plan-gpt/releases/download/windows-v1.0.0/Local-Plan-gpt-Desktop-x64.zip) · [ดาวน์โหลด Android APK](https://github.com/POWPUN/Local-Plan-gpt/releases/download/v0.1.0/Local-Plan-gpt-Android.apk)
+
+1. แตก ZIP ทั้งโฟลเดอร์ แล้วเปิด **Local Plan gpt.exe** เก็บโฟลเดอร์ `app` และ `runtime` ไว้ข้างไฟล์ EXE ชุด Windows มี Java Runtime มาให้แล้ว
+2. เลือก **เข้าสู่ระบบด้วย ChatGPT** ยืนยันสิทธิ์ในเบราว์เซอร์ แล้วเลือกโมเดลเพื่อส่งคำถาม หน้าต่างรองรับภาษาไทยและอังกฤษ ธีมสว่างและมืด และแสดงคำตอบขณะรับข้อความ
+3. หากต้องการใช้กับ UnityLocalizer หรือโปรแกรมที่ตั้งค่า OpenAI-compatible ได้ ให้กด **เปิด Local API** แล้วใช้ Base URL และคีย์ที่คัดลอกจากแอป เลือกชื่อโมเดลจากรายการของบัญชี
+
+Base URL เริ่มต้นคือ `http://127.0.0.1:8080/v1` รองรับข้อความผ่าน `GET /v1/models`, `POST /v1/chat/completions` และ `POST /v1/responses` รวมถึงการตอบแบบสตรีม สิทธิ์และโควตาขึ้นอยู่กับบัญชีที่เชื่อมต่อ ข้อมูลเซสชันและคีย์ของรุ่น Desktop เก็บในเครื่องด้วย Windows DPAPI
+
+## เครื่องมือบรรทัดคำสั่งสำหรับ Windows
 
 ไคลเอนต์ข้อความสำหรับ Windows 11 พร้อม HTTP interface สำหรับสคริปต์ส่วนตัวของ Local Plan Notebook ในเครื่องเดียวกัน
 
@@ -64,3 +73,4 @@ SDK ใช้โทเคนจาก OAuth ต่ออายุเมื่อ
 ## อ้างอิง
 
 [SIWC plan usage](https://developers.openai.com/siwc/token-sharing-open-source) · [โมเดลและการเรียก Responses](https://developers.openai.com/siwc/token-sharing-open-source/models-and-inference) · [ข้อจำกัด preview](https://developers.openai.com/siwc/token-sharing-open-source/preview-limitations)
+
