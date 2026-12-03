@@ -1,10 +1,12 @@
 # Local Plan gpt
 
-แอปสำหรับ Android และ Windows ที่ให้คุณลงชื่อเข้าใช้ด้วย ChatGPT เลือกโมเดลที่บัญชีอนุญาต และส่งข้อความผ่านสิทธิ์แผนของคุณ เปิด Local API เพื่อให้โปรแกรมบนเครื่องเดียวกันเชื่อมต่อด้วยคีย์ของแอปได้
+แอปสำหรับ Android และ Windows ที่ให้คุณลงชื่อเข้าใช้ด้วย ChatGPT เลือกโมเดลที่บัญชีอนุญาต และส่งข้อความผ่านสิทธิ์แผนของคุณ เปิด Local API เพื่อให้โปรแกรมบนเครื่องเดียวกันเชื่อมต่อด้วยคีย์ของแอปได้ (ต้องมี gpt+ ถึงจะใช้ได้)
 
-## Windows Update · Desktop 1.0
+## android
 
-[ดาวน์โหลด Windows Desktop 1.0 สำหรับ x64](https://github.com/POWPUN/Local-Plan-gpt/releases/download/windows-v1.0.0/Local-Plan-gpt-Desktop-x64.zip) · [ดาวน์โหลด Android APK](https://github.com/POWPUN/Local-Plan-gpt/releases/download/v0.1.0/Local-Plan-gpt-Android.apk)
+ใช้ง่ายไม่ต้องอธิบายวิธีหรอก ฟังก์ชั่นเหมือน Windows
+
+## Windows Update · Desktop 1.1
 
 1. แตก ZIP ทั้งโฟลเดอร์ แล้วเปิด **Local Plan gpt.exe** เก็บโฟลเดอร์ `app` และ `runtime` ไว้ข้างไฟล์ EXE ชุด Windows มี Java Runtime มาให้แล้ว
 2. เลือก **เข้าสู่ระบบด้วย ChatGPT** ยืนยันสิทธิ์ในเบราว์เซอร์ แล้วเลือกโมเดลเพื่อส่งคำถาม หน้าต่างรองรับภาษาไทยและอังกฤษ ธีมสว่างและมืด และแสดงคำตอบขณะรับข้อความ
