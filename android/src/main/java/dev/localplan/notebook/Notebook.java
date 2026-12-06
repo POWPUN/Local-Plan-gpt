@@ -54,6 +54,7 @@ public final class Notebook extends Activity {
     private boolean backgroundAllowed(){return prefs().getBoolean("background",false) && ApiNotice.canNotify(this);}
     private void refreshNotice(){
         android.content.Intent intent=new android.content.Intent(this,ApiNotice.class);
+        if(backgroundRow!=null)backgroundRow.setVisibility(backgroundAllowed()?View.GONE:View.VISIBLE);
         if(backgroundAllowed() && visible) startForegroundService(intent);
         else if(!backgroundAllowed()) stopService(intent);
     }
@@ -148,15 +149,69 @@ public final class Notebook extends Activity {
         return group;
     }
     private void jump(View target){scroll.smoothScrollTo(0,Math.max(0,target.getTop()-dp(10)));}
-    private void navigation(View anchor){
-        String[] entries={getString(R.string.account_models),"Local API",getString(R.string.ask),getString(R.string.appearance),getString(R.string.language),getString(R.string.background)};
-        dialog().setTitle(R.string.navigate).setItems(entries,(d,i)->{
-            if(i<3){jump(new View[]{accountCard,apiCard,chatCard}[i]);return;}
-            if(busy){android.widget.Toast.makeText(this,R.string.wait,0).show();return;}
-            if(i==3)choose("mode",entries[i],getResources().getStringArray(R.array.modes),new String[]{"system","light","dark"},"system");
-            else if(i==5)configureBackground();
-            else choose("language",entries[i],new String[]{"ไทย","English"},new String[]{"th","en"},"th");
-        }).show();
+    private androidx.drawerlayout.widget.DrawerLayout drawer;
+    private Button backgroundRow;
+    private final Button[] destinations=new Button[4];
+
+    private void buildDrawer(FrameLayout content){
+        drawer=new androidx.drawerlayout.widget.DrawerLayout(this);
+        drawer.addView(content);
+        ScrollView panel=new ScrollView(this);
+        panel.setFillViewport(true);
+        android.graphics.drawable.GradientDrawable shape=fill(cardColor,0);
+        float radius=dp(26);
+        shape.setCornerRadii(new float[]{0,0,radius,radius,radius,radius,0,0});
+        panel.setBackground(shape);panel.setClipToOutline(true);
+        int width=Math.min(getResources().getDisplayMetrics().widthPixels-dp(56),Math.max(dp(218),Math.min(dp(320),Math.round(getResources().getDisplayMetrics().widthPixels*.57f))));
+        drawer.addView(panel,new androidx.drawerlayout.widget.DrawerLayout.LayoutParams(width,-1,Gravity.START));
+        drawer.setDrawerTitle(Gravity.START,getString(R.string.navigate));
+        LinearLayout list=new LinearLayout(this);list.setOrientation(1);list.setGravity(Gravity.TOP);
+        list.setPadding(dp(10),dp(14),dp(10),dp(24));panel.addView(list);
+        View handle=new View(this);
+        handle.setBackground(fill(tone(com.google.android.material.R.attr.colorOutline),3));
+        LinearLayout.LayoutParams handleLayout=new LinearLayout.LayoutParams(dp(40),dp(4));
+        handleLayout.gravity=Gravity.CENTER_HORIZONTAL;
+        handleLayout.bottomMargin=Math.min(dp(120),getResources().getDisplayMetrics().heightPixels/8);
+        list.addView(handle,handleLayout);
+        panel.setOnApplyWindowInsetsListener((v,insets)->{
+            list.setPadding(dp(10),dp(14)+insets.getSystemWindowInsetTop(),dp(10),dp(24)+insets.getSystemWindowInsetBottom());
+            return insets;
+        });
+        String[] names={getString(R.string.home),getString(R.string.account_models),"Local API",getString(R.string.ask),
+            getString(R.string.appearance),getString(R.string.language),getString(R.string.background)};
+        int[] icons={R.drawable.nav_home,R.drawable.nav_account,R.drawable.nav_layers,R.drawable.nav_chat,
+            R.drawable.nav_palette,R.drawable.nav_globe,R.drawable.nav_pulse};
+        for(int i=0;i<names.length;i++){
+            final int index=i;
+            Button row=button(list,names[i],()->{
+                drawer.closeDrawer(Gravity.START);
+                if(index<4){
+                    selectDestination(index);
+                    if(index==0) scroll.smoothScrollTo(0,0);
+                    else jump(new View[]{accountCard,apiCard,chatCard}[index-1]);
+                }else if(busy){Toast.makeText(this,R.string.wait,Toast.LENGTH_SHORT).show();}
+                else if(index==4)choose("mode",names[index],getResources().getStringArray(R.array.modes),new String[]{"system","light","dark"},"system");
+                else if(index==5)choose("language",names[index],new String[]{"ไทย","English"},new String[]{"th","en"},"th");
+                else configureBackground();
+            });
+            row.setGravity(Gravity.START|Gravity.CENTER_VERTICAL);
+            row.setCompoundDrawablesRelativeWithIntrinsicBounds(icons[i],0,0,0);
+            row.setCompoundDrawableTintList(android.content.res.ColorStateList.valueOf(INK));
+            row.setCompoundDrawablePadding(dp(16));row.setBackground(surface(cardColor,28));
+            if(i<4)destinations[i]=row;
+            if(i==6)backgroundRow=row;
+        }
+        selectDestination(0);setContentView(drawer);
+    }
+    private void selectDestination(int index){
+        for(int i=0;i<destinations.length;i++){
+            destinations[i].setSelected(i==index);
+            destinations[i].setBackground(surface(i==index?secondaryContainer:cardColor,28));
+        }
+    }
+    @Override public void onBackPressed(){
+        if(drawer.isDrawerVisible(Gravity.START))drawer.closeDrawer(Gravity.START);
+        else super.onBackPressed();
     }
     @Override public void onCreate(Bundle state) {
         boolean dark=(getResources().getConfiguration().uiMode & 48)==32;
@@ -170,18 +225,20 @@ public final class Notebook extends Activity {
         primary=tone(androidx.appcompat.R.attr.colorPrimary);
         onPrimary=tone(com.google.android.material.R.attr.colorOnPrimary);
         cardColor=tone(com.google.android.material.R.attr.colorSurfaceContainer);
-        canvasColor=tone(com.google.android.material.R.attr.colorSurface);
+        canvasColor=dark?android.graphics.Color.BLACK:android.graphics.Color.WHITE;
         FrameLayout root=new FrameLayout(this);
-        root.addView(new NotebookArt(this,canvasColor,tone(com.google.android.material.R.attr.colorPrimaryContainer),secondaryContainer));
+        root.setBackgroundColor(canvasColor);
+        getWindow().setStatusBarColor(canvasColor);
+        getWindow().setNavigationBarColor(canvasColor);
         scroll=new ScrollView(this);root.addView(scroll);
         getWindow().getDecorView().setSystemUiVisibility(dark?0:View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR|View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
         LinearLayout box=new LinearLayout(this);box.setOrientation(1);box.setPadding(dp(14),dp(8),dp(14),dp(32));
-        box.setFocusableInTouchMode(true);scroll.addView(box);setContentView(root);
+        box.setFocusableInTouchMode(true);scroll.addView(box);buildDrawer(root);
         scroll.setOnApplyWindowInsetsListener((v,i)->{
             v.setPadding(i.getSystemWindowInsetLeft(),i.getSystemWindowInsetTop(),i.getSystemWindowInsetRight(),i.getSystemWindowInsetBottom());return i;
         });
         Button menu=button(box,"☰",()->{});menu.setLayoutParams(new LinearLayout.LayoutParams(dp(48),dp(48)));
-        menu.setContentDescription(getString(R.string.navigate));menu.setOnClickListener(v->navigation(v));
+        menu.setContentDescription(getString(R.string.navigate));menu.setOnClickListener(v->drawer.openDrawer(Gravity.START));
         LinearLayout hero=new LinearLayout(this);hero.setGravity(Gravity.CENTER_VERTICAL);box.addView(hero);
         LinearLayout heading=new LinearLayout(this);heading.setOrientation(1);
         hero.addView(heading,new LinearLayout.LayoutParams(0,-2,1));
@@ -257,6 +314,7 @@ public final class Notebook extends Activity {
         chatCard=card(box,getString(R.string.ask));
         models=button(chatCard,getString(R.string.choose_model),()->dialog().setTitle(R.string.choose_model)
             .setSingleChoiceItems(modelNames.toArray(new String[0]),selected,(d,i)->{selectModel(i);d.dismiss();}).show());
+        button(chatCard,getString(R.string.usage_link),this::openUsage);
         prompt = new EditText(this); prompt.setMinLines(2); prompt.setHint(getString(R.string.enter)); chatCard.addView(prompt);
         send = button(chatCard,getString(R.string.ask),this::send);
         answer = label(chatCard,"",17); answer.setTextIsSelectable(true);
@@ -277,6 +335,11 @@ public final class Notebook extends Activity {
         String initial=saved.optString("displayName",saved.optString("subject"));
         ui(()->{displayName=initial;connected=true;controls();});
         String resolved=account.displayName();ui(()->{displayName=resolved;controls();});
+    }
+    private void openUsage(){
+        try{
+            startActivity(new android.content.Intent(android.content.Intent.ACTION_VIEW,android.net.Uri.parse(Remote.PLAN_USAGE_URL)));
+        }catch(android.content.ActivityNotFoundException e){message(getString(R.string.usage_browser_error));}
     }
     private void copyUrl(){
         android.content.ClipData clip=android.content.ClipData.newPlainText("Base URL",LocalApi.BASE_URL);
@@ -356,3 +419,4 @@ public final class Notebook extends Activity {
     }
     @Override protected void onDestroy(){ if(!isChangingConfigurations() && !backgroundAllowed())stopApi(); account.cancel(); worker.shutdownNow(); super.onDestroy(); }
 }
+

@@ -89,4 +89,7 @@
   <string name="close_app">Close app</string>
   <string name="permission_needed">Enable notifications to use background mode.</string>
   <string name="notification_settings">Notification settings</string>
+  <string name="usage_link">View usage on ChatGPT</string>
+  <string name="usage_browser_error">Could not open the browser</string>
+  <string name="home">Home</string>
 </resources>

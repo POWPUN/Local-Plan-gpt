@@ -88,4 +88,7 @@
   <string name="close_app">ปิดแอป</string>
   <string name="permission_needed">เปิดสิทธิ์แจ้งเตือนเพื่อใช้โหมดเบื้องหลัง</string>
   <string name="notification_settings">ตั้งค่าการแจ้งเตือน</string>
+  <string name="usage_link">ดูยอดการใช้งานบน ChatGPT</string>
+  <string name="usage_browser_error">เปิดเบราว์เซอร์ไม่ได้</string>
+  <string name="home">หน้าหลัก</string>
 </resources>

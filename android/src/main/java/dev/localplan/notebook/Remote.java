@@ -9,6 +9,7 @@ import org.json.*;
 final class Remote {
     static final String ISSUER = "https://auth.openai.com";
     static final String API = "https://api.openai.com/v1";
+    static final String PLAN_USAGE_URL = "https://chatgpt.com/settings/usage";
     static final String DIRECT = "chatgpt.tokens.use.direct";
 
     static String form(String... values) throws Exception {

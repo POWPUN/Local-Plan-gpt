@@ -1,6 +1,5 @@
 package dev.localplan.notebook;
 
-import android.util.Base64;
 import org.json.*;
 import java.io.*;
 import java.net.*;
@@ -16,7 +15,8 @@ final class LocalApi implements AutoCloseable {
     private final Account account;
     private final ServerSocket listener;
     private volatile Socket active;
-    LocalApi(Account account,Vault keyVault) throws Exception {
+    LocalApi(Account account,Vault keyVault) throws Exception { this(account,keyVault,8080); }
+    LocalApi(Account account,Vault keyVault,int port) throws Exception {
         this.account=account;
         this.keyVault=keyVault;
         synchronized(LocalApi.class){
@@ -24,13 +24,13 @@ final class LocalApi implements AutoCloseable {
             if(saved.has("key")) key=saved.getString("key");
             else rotateKey();
         }
-        listener=new ServerSocket(8080,8,InetAddress.getByName("127.0.0.1"));
+        listener=new ServerSocket(port,8,InetAddress.getByName("127.0.0.1"));
         new Thread(this::serve,"Local API").start();
     }
     void rotateKey() throws Exception {
         synchronized(LocalApi.class){
             byte[] random=new byte[32]; new SecureRandom().nextBytes(random);
-            String fresh=Base64.encodeToString(random,Base64.NO_WRAP|Base64.NO_PADDING|Base64.URL_SAFE);
+            String fresh=Base64.getUrlEncoder().withoutPadding().encodeToString(random);
             keyVault.save(new JSONObject().put("key",fresh));
             key=fresh;
         }
@@ -78,7 +78,7 @@ final class LocalApi implements AutoCloseable {
             if(h.put(l.substring(0,split).toLowerCase(Locale.ROOT),l.substring(split+1).trim())!=null)
                 throw new Bad(400,"duplicate_header");
         }
-        if(!HOST.equals(h.get("host")) || h.containsKey("origin")) throw new Bad(403,"local_only");
+        if(!("127.0.0.1:"+listener.getLocalPort()).equals(h.get("host")) || h.containsKey("origin")) throw new Bad(403,"local_only");
         String path=request[1];
         if(Arrays.asList("/models","/chat/completions","/responses").contains(path)) path="/v1"+path;
         String route=request[0]+" "+path;

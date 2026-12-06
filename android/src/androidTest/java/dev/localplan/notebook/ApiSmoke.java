@@ -8,7 +8,7 @@ import java.nio.charset.StandardCharsets;
 import org.json.*;
 
 public final class ApiSmoke extends Instrumentation {
-    @Override public void onCreate(Bundle args){ super.onCreate(args); appearance=args!=null && "true".equals(args.getString("appearance")); start(); }
+    @Override public void onCreate(Bundle args){ super.onCreate(args); usage=args!=null && "true".equals(args.getString("usage")); appearance=args!=null && "true".equals(args.getString("appearance")); start(); }
     private String request(String path,String key,JSONObject body,int expected) throws Exception {
         try(Socket socket=new Socket("127.0.0.1",8080)){
             socket.setSoTimeout(120000);
@@ -25,6 +25,37 @@ public final class ApiSmoke extends Instrumentation {
             if(!parts[0].startsWith("HTTP/1.1 "+expected+" "))throw new IOException(path+" HTTP "+parts[0].split(" ")[1]);
             return parts[1];
         }
+    }
+    private boolean usage;
+    private void usageTest(){
+        Bundle result=new Bundle();
+        android.content.IntentFilter filter=new android.content.IntentFilter(android.content.Intent.ACTION_VIEW);
+        filter.addDataScheme("https");filter.addDataAuthority("chatgpt.com",null);
+        filter.addDataPath("/settings/usage",android.os.PatternMatcher.PATTERN_LITERAL);
+        ActivityMonitor monitor=addMonitor(filter,null,true);
+        android.content.SharedPreferences prefs=getTargetContext().getSharedPreferences("appearance",0);
+        String previous=prefs.getString("language",null);
+        int code=0;
+        try{
+            for(String language:new String[]{"th","en"}){
+                prefs.edit().putString("language",language).commit();
+                Notebook n=(Notebook)startActivitySync(new android.content.Intent(getTargetContext(),Notebook.class)
+                    .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK));
+                try{
+                    int hits=monitor.getHits();
+                    runOnMainSync(()->{
+                        android.widget.TextView link=find(n.getWindow().getDecorView(),n.getString(R.string.usage_link));
+                        if(!(link instanceof android.widget.Button))throw new AssertionError("usage button missing");
+                        link.performClick();
+                    });
+                    if(monitor.getHits()!=hits+1)throw new IOException("Usage destination did not match");
+                    result.putString(language,"button opened ChatGPT settings/usage");
+                }finally{runOnMainSync(n::finish);waitForIdleSync();}
+            }
+            code=-1;
+        }catch(Exception e){result.putString("failure",e.getMessage());}
+        finally{removeMonitor(monitor);prefs.edit().putString("language",previous).commit();}
+        finish(code,result);
     }
     private boolean appearance;
     private android.widget.TextView find(android.view.View view,String text){
@@ -73,6 +104,7 @@ public final class ApiSmoke extends Instrumentation {
         finish(code,result);
     }
     @Override public void onStart(){
+        if(usage){usageTest();return;}
         if(appearance){appearanceTest();return;}
         Bundle results=new Bundle();int result=0;
         Account account=new Account(getTargetContext());

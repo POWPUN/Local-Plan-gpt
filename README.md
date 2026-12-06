@@ -14,6 +14,8 @@
 
 Base URL เริ่มต้นคือ `http://127.0.0.1:8080/v1` รองรับข้อความผ่าน `GET /v1/models`, `POST /v1/chat/completions` และ `POST /v1/responses` รวมถึงการตอบแบบสตรีม สิทธิ์และโควตาขึ้นอยู่กับบัญชีที่เชื่อมต่อ ข้อมูลเซสชันและคีย์ของรุ่น Desktop เก็บในเครื่องด้วย Windows DPAPI
 
+คู่มือเดสก์ท็อปและการบิลด์จากซอร์สใช้ได้ทั้ง [Windows](windows/README.md) และ [Linux x86-64](linux/README.md)
+
 ## เครื่องมือบรรทัดคำสั่งสำหรับ Windows
 
 ไคลเอนต์ข้อความสำหรับ Windows 11 พร้อม HTTP interface สำหรับสคริปต์ส่วนตัวของ Local Plan Notebook ในเครื่องเดียวกัน

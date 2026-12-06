@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+launcher=$(readlink -f -- "$0")
+base=$(dirname -- "$launcher")
+exec "$base/runtime/bin/java" "-Dlocalplan.launcher=$launcher" -cp "$base/app/*" dev.localplan.notebook.DesktopNotebook "$@"
